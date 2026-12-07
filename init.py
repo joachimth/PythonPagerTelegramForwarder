@@ -4,7 +4,7 @@ import configparser
 import os
 from time import sleep
 from script_runner import run_script
-import telegram_sender
+from telegram_sender import process_unsent_messages
 
 # Logger opsætning
 LOG_FILE = "initlog.log"
