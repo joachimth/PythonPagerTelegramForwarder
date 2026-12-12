@@ -1,5 +1,5 @@
 # === Build Stage 1: Setting up RTL-SDR and necessary tools ===
-FROM python:3.10-slim-buster as builder
+FROM python:3.10-slim-bookworm as builder
 
 LABEL maintainer="Joachim Thirsbro <joachim@thirsbro.dk>"
 
@@ -50,7 +50,7 @@ RUN echo "blacklist dvb_usb_rtl28xxu" >> /etc/modprobe.d/blacklist.conf && \
     echo "blacklist 8192cu" >> /etc/modprobe.d/blacklist.conf
 
 # === Build Stage 2: Final Stage with application code and Python dependencies ===
-FROM python:3.10-slim-buster
+FROM python:3.10-slim-bookworm
 
 # Set working directory
 WORKDIR /app
